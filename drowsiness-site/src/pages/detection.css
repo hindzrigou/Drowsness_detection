@@ -1,0 +1,234 @@
+.detection {
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.detection-container {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.camera-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.camera-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+
+.webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.4);
+  gap: 0.5rem;
+}
+
+.placeholder-icon {
+  font-size: 4rem !important;
+  opacity: 0.5;
+}
+
+.placeholder-hint {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.drowsy-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 71, 87, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  animation: pulse-overlay 1.2s ease-in-out infinite;
+}
+
+.overlay-icon {
+  font-size: 3rem !important;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes pulse-overlay {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.camera-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.control-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.control-btn.camera-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0f0f14;
+}
+
+.control-btn.sound-btn.active {
+  background: var(--success-dim);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.server-status {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.server-status.status-connected {
+  background: var(--success-dim);
+  color: var(--success);
+  border: 1px solid rgba(46, 213, 115, 0.3);
+}
+
+.server-status.status-degraded {
+  background: rgba(255, 165, 2, 0.15);
+  color: var(--warning);
+  border: 1px solid rgba(255, 165, 2, 0.3);
+}
+
+.server-status.status-disconnected {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border: 1px solid rgba(255, 71, 87, 0.3);
+}
+
+.server-status.status-checking {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.info-section {
+  color: var(--text);
+}
+
+.info-section h2 {
+  margin-bottom: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+
+.status-card.drowsy {
+  background: var(--danger-dim);
+  border-color: rgba(255, 71, 87, 0.4);
+}
+
+.status-card.awake {
+  background: var(--success-dim);
+  border-color: rgba(46, 213, 115, 0.4);
+}
+
+.status-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.status-text h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.status-text .confidence,
+.status-text .eyes {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.info-text {
+  background: var(--bg-card);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.info-text p {
+  margin: 0.4rem 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .detection-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .detection {
+    padding: 1rem;
+  }
+  .camera-controls {
+    flex-direction: column;
+  }
+}

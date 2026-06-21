@@ -1,0 +1,23 @@
+.app {
+  min-height: 100vh;
+}
+
+.main-content {
+  padding-top: 72px;
+  min-height: calc(100vh - 72px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}

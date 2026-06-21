@@ -1,0 +1,12 @@
+.git
+__pycache__
+*.pyc
+.env
+.venv
+venv
+drowsiness-site
+dataset
+*.md
+.cursor
+.idea
+.vscode

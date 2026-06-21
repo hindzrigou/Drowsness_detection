@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #0f0f14;
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --bg-card-hover: rgba(255, 255, 255, 0.09);
+  --accent: #00d4aa;
+  --accent-dim: rgba(0, 212, 170, 0.25);
+  --danger: #ff4757;
+  --danger-dim: rgba(255, 71, 87, 0.2);
+  --success: #2ed573;
+  --success-dim: rgba(46, 213, 115, 0.2);
+  --warning: #ffa502;
+  --text: #f1f2f6;
+  --text-muted: rgba(241, 242, 246, 0.7);
+  --border: rgba(255, 255, 255, 0.08);
+  --radius: 16px;
+  --radius-lg: 24px;
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg-dark);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, var(--accent-dim), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(0, 150, 200, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(150, 0, 200, 0.06), transparent);
+  min-height: 100vh;
+  color: var(--text);
+}
+
+code {
+  font-family: 'DM Sans', ui-monospace, monospace;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: drowsiness-backend
+    container_name: drowsiness-backend
+    # Pas d’exposition du port en prod si tout passe par nginx ; décommenter pour accès direct au backend
+    # ports:
+    #   - "5000:5000"
+    networks:
+      - app
+
+  frontend:
+    build:
+      context: ./drowsiness-site
+      dockerfile: Dockerfile
+    image: drowsiness-frontend
+    container_name: drowsiness-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - app
+
+networks:
+  app:
+    driver: bridge
